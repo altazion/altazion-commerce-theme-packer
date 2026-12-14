@@ -15,6 +15,8 @@ internal static class ThemeSourcePackager
         var entries = CollectEntries(sourceDirectory);
         var styles = ThemeStylesProcessor.Process(sourceDirectory, entries);
         var skins = ThemeSkinsProcessor.Process(sourceDirectory, entries);
+        var blocks = ThemeBlocksProcessor.Process(sourceDirectory, entries);
+        skins = new ThemeSkinsScan(skins.Errors.Concat(blocks.Errors).ToList());
         var warnings = ThemeSourceValidator.Validate(sourceDirectory, themeMetadata, entries, styles, skins);
 
         if (options.IsDryRun)
@@ -162,6 +164,7 @@ internal static class ThemeSourcePackager
                      .Where(path => !IsUnderDirectory(path, contentTypesDirectory))
                      .Where(path => !IsUnderDirectory(path, damDirectory))
                      .Where(path => !IsUnderDirectory(path, Path.Combine(sourceDirectory, ThemeSkinsProcessor.FolderName)))
+                     .Where(path => !ThemeBlocksProcessor.IsBlockSource(sourceDirectory, path))
                      .OrderBy(path => path, StringComparer.OrdinalIgnoreCase))
         {
             var relativePath = Path.GetRelativePath(sourceDirectory, assetFile)
