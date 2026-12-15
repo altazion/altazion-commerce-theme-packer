@@ -85,7 +85,8 @@ internal static partial class ThemeSourceValidator
             if (IsTopLevelCollectionFile(relativePath, "pages")
                 || IsTopLevelCollectionFile(relativePath, "menus")
                 || IsTopLevelCollectionFile(relativePath, "content-types")
-                || IsTopLevelCollectionFile(relativePath, "dam"))
+                || IsTopLevelCollectionFile(relativePath, "dam")
+                || IsTopLevelCollectionFile(relativePath, ThemeBlocksProcessor.FolderName))
                 continue;
 
             state.Errors.Add($"{relativePath} is not part of the supported theme pack structure.");
